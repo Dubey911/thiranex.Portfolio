@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachi Dubey | Frontend Developer & Data Analyst</title>
+    <meta name="description" content="Sachi Dubey - Frontend Developer, Data Analyst and BSc IT Student. Explore my skills, projects and experience.">
+    <meta name="author" content="Sachi Dubey">
+    <meta name="theme-color" content="#080b14">
+
+    <!-- Open Graph SEO -->
+    <meta property="og:title" content="Sachi Dubey | Frontend Developer & Data Analyst">
+    <meta property="og:description" content="Personal portfolio of Sachi Dubey.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #080b14;
+            --surface: #111625;
+            --surface-light: #171d2e;
+            --text: #f5f7fb;
+            --text-muted: #aab3c7;
+            --primary: #8b7cff;
+            --primary-light: #c3bcff;
+            --border: #283047;
+            --white: #ffffff;
+            --max-width: 1120px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: "Space Grotesk", sans-serif;
+            line-height: 1.2;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: min(calc(100% - 2.5rem), var(--max-width));
+            margin-inline: auto;
+        }
+
+        /* Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 1rem;
+            background: #fff;
+            color: #000;
+            padding: 0.5rem 1rem;
+            z-index: 9999;
+        }
+        .skip-link:focus { top: 1rem; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* Components */
+        .kicker {
+            color: var(--primary-light);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font: inherit;
+            transition: 0.2s ease;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .button-primary:hover { background: #7665f0; }
+
+        .button-secondary {
+            border-color: var(--border);
+            background: transparent;
+            color: var(--white);
+        }
+        .button-secondary:hover { border-color: var(--primary); }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-light {
+            background: #0d1220;
+            border-block: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        /* Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 11, 20, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-wrapper {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-list {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-list a {
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-list a:hover { color: var(--white); }
+
+        .menu-button {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 7rem 0 6rem;
+            background: radial-gradient(circle at 80% 20%, rgba(139, 124, 255, 0.15), transparent 30%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+        }
+        .hero h1 span { color: var(--primary); }
+
+        .hero-role {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-contact {
+            color: var(--primary-light);
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .quick-contact a:hover { text-decoration: underline; }
+
+        .hero-card {
+            background: linear-gradient(145deg, var(--surface-light), var(--surface));
+            border: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary), #57c6ff);
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .status {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #69e6a1;
+        }
+
+        /* Two Columns */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 4rem;
+        }
+        .two-columns p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Skills */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .skill {
+            background: var(--surface);
+            padding: 1.5rem;
+        }
+        .skill strong { display: block; margin-bottom: 0.3rem; }
+        .skill span { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: #4b5573;
+        }
+
+        .project-number {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 { margin: 0.3rem 0 0.8rem; }
+        .project-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1.2rem;
+        }
+        .tags li {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Education */
+        .education-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 800px;
+        }
+        .education-card h3 { margin: 0.3rem 0 0.5rem; }
+        .education-card p { color: var(--text-muted); margin-top: 0.5rem; }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-details { margin-top: 2rem; }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+        .contact-item small { display: block; color: var(--text-muted); font-size: 0.8rem; }
+
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+        }
+
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: #0b101d;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            font: inherit;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            background: linear-gradient(135deg, #181530, #111625);
+        }
+        .cta h2 { margin: 0.5rem 0 1.5rem; font-size: clamp(2rem, 4vw, 3rem); }
+
+        /* Footer */
+        footer {
+            background: #060810;
+            padding: 3rem 0 1.5rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 2rem;
+            color: var(--text-muted);
+        }
+        .footer-grid a:hover { color: var(--white); }
+        .footer-nav li { margin-bottom: 0.4rem; }
+        .copyright {
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            padding-top: 1rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-grid, .two-columns, .contact-grid, .project-grid { grid-template-columns: 1fr; }
+            .skills { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 650px) {
+            .menu-button { display: block; }
+            .nav-list {
+                display: none;
+                position: absolute;
+                left: 1rem;
+                right: 1rem;
+                top: 76px;
+                padding: 1.5rem;
+                flex-direction: column;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+            }
+            .nav-list.open { display: flex; }
+            .skills { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="#home" class="logo">Sachi<span>.</span></a>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation-menu">
+                <span class="sr-only">Toggle navigation menu</span>
+                ☰
+            </button>
+            <nav aria-label="Primary navigation">
+                <ul id="navigation-menu" class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <p class="kicker">Hello, I'm</p>
+                    <h1>Sachi <span>Dubey</span></h1>
+                    <p class="hero-role">Frontend Developer · Data Analyst · BSc IT Student</p>
+                    <p class="hero-description">
+                        I build clean, responsive, and accessible digital experiences while using data to uncover meaningful patterns and insights.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="button button-primary">Explore My Work →</a>
+                        <a href="#contact" class="button button-secondary">Let's Connect</a>
+                    </div>
+                    <div class="quick-contact">
+                        <a href="mailto:dubeysachi05@gmail.com">Email Me</a>
+                        <a href="tel:+919936133480">Call Me</a>
+                    </div>
+                </div>
+
+                <aside class="hero-card">
+                    <div class="avatar">SD</div>
+                    <p class="kicker">Currently Learning</p>
+                    <h2>Building with code & data.</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">HTML5 · CSS3 · JavaScript · Python · Pandas · NumPy · Matplotlib · Seaborn</p>
+                    <div class="status">
+                        <span class="status-dot"></span>
+                        Open to learning & opportunities
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container two-columns">
+                <div>
+                    <p class="kicker">About Me</p>
+                    <h2>Technology, creativity and curiosity.</h2>
+                </div>
+                <div>
+                    <p>I am Sachi Dubey, a BSc IT student at Babasaheb Bhimrao Ambedkar University with an interest in frontend development and data analytics.</p>
+                    <p>I enjoy turning ideas into useful interfaces and exploring data to find trends and insights.</p>
+                    <p>My goal is to continuously learn, build practical projects and create digital experiences that are simple, responsive and accessible.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section section-light">
+            <div class="container">
+                <div class="section-title">
+                    <p class="kicker">What I Work With</p>
+                    <h2>Skills & Technologies</h2>
+                </div>
+                <ul class="skills">
+                    <li class="skill"><strong>HTML5</strong><span>Semantic & accessible markup</span></li>
+                    <li class="skill"><strong>CSS3</strong><span>Responsive & modern layouts</span></li>
+                    <li class="skill"><strong>JavaScript</strong><span>Interactive web experiences</span></li>
+                    <li class="skill"><strong>Python</strong><span>Data analysis & scripting</span></li>
+                    <li class="skill"><strong>Pandas & NumPy</strong><span>Data cleaning & analysis</span></li>
+                    <li class="skill"><strong>Matplotlib & Seaborn</strong><span>Data visualization</span></li>
+                    <li class="skill"><strong>Microsoft Excel</strong><span>Analysis & reporting</span></li>
+                    <li class="skill"><strong>Communication</strong><span>Written & verbal skills</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <p class="kicker">Selected Work</p>
+                    <h2>Featured Projects</h2>
+                </div>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-number">01</div>
+                        <p class="kicker">Web Development</p>
+                        <h3>Accessible Portfolio</h3>
+                        <p>A semantic and responsive portfolio website focused on accessibility, keyboard navigation, and modern dark-mode design.</p>
+                        <ul class="tags">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-number">02</div>
+                        <p class="kicker">Data Analytics</p>
+                        <h3>Retail Sales Analysis</h3>
+                        <p>An exploratory data analysis project examining sales trends, customer behavior, and store performance metrics.</p>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>Pandas</li>
+                            <li>Matplotlib</li>
+                            <li>Seaborn</li>
+                        </ul>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-number">03</div>
+                        <p class="kicker">JavaScript</p>
+                        <h3>To-Do Web Application</h3>
+                        <p>An interactive task management app showcasing clean DOM manipulation, local storage persistence, and dynamic state updates.</p>
+                        <ul class="tags">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="section section-light">
+            <div class="container">
+                <div class="section-title">
+                    <p class="kicker">Education</p>
+                    <h2>Academic Background</h2>
+                </div>
+                <article class="education-card">
+                    <p class="kicker">Bachelor of Science</p>
+                    <h3>B.Sc. in Information Technology</h3>
+                    <p><strong>Babasaheb Bhimrao Ambedkar University</strong></p>
+                    <p>Building core competence in programming, frontend development, databases, software management, and statistical data analysis.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="container contact-grid">
+                <div>
+                    <p class="kicker">Contact</p>
+                    <h2>Let's start a conversation.</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Have a project idea, opportunity, or question? I'd love to hear from you.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">✉</div>
+                            <div>
+                                <small>Email</small>
+                                <a href="mailto:dubeysachi05@gmail.com">dubeysachi05@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">☎</div>
+                            <div>
+                                <small>Phone</small>
+                                <a href="tel:+919936133480">+91 99361 33480</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="button button-primary">Send Message →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section cta">
+            <div class="container">
+                <p class="kicker">Have an idea?</p>
+                <h2>Let's create something useful.</h2>
+                <a href="mailto:dubeysachi05@gmail.com" class="button button-primary">Email Sachi →</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <a href="#home" class="logo">Sachi<span>.</span></a>
+                <p style="margin-top: 0.5rem;">Frontend Developer · Data Analyst · BSc IT Student</p>
+            </div>
+            <nav aria-label="Footer navigation">
+                <ul class="footer-nav">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div>
+                <a href="mailto:dubeysachi05@gmail.com">dubeysachi05@gmail.com</a><br>
+                <a href="tel:+919936133480">+91 99361 33480</a>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© <span id="year"></span> Sachi Dubey. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Set dynamic copyright year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const menuBtn = document.querySelector(".menu-button");
+        const navMenu = document.querySelector("#navigation-menu");
+
+        if (menuBtn && navMenu) {
+            menuBtn.addEventListener("click", () => {
+                const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+                menuBtn.setAttribute("aria-expanded", String(!isOpen));
+                navMenu.classList.toggle("open");
+            });
+
+            navMenu.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    menuBtn.setAttribute("aria-expanded", "false");
+                    navMenu.classList.remove("open");
+                });
+            });
+        }
+
+        // Form placeholder submit handler
+        const form = document.querySelector(".contact-form");
+        if (form) {
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                alert("Thank you! Your message has been received.");
+                form.reset();
+            });
+        }
+    </script>
+</body>
+</html>
